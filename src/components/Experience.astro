@@ -30,11 +30,43 @@ import Icon from './Icon.astro'
                         · {item.mode}
                     </p>
                 </div>
-                <ul class="space-y-2 text-zinc-300 leading-relaxed list-disc pl-4 marker:text-teal-400">
-                    {item.bullets.map((b) => (
-                        <li class="pl-1">{b}</li>
-                    ))}
-                </ul>
+                {item.stages ? (
+                    <ol class="pt-1" aria-label="Responsibilities over time">
+                        {item.stages.map((stage) => (
+                            <li class="relative pl-6 not-last:pb-6 not-last:before:absolute not-last:before:left-1 not-last:before:top-3 not-last:before:h-full not-last:before:w-px not-last:before:bg-zinc-700">
+                                <span
+                                    aria-hidden="true"
+                                    class:list={[
+                                        'absolute top-2 left-0 size-[9px] rounded-full',
+                                        stage.end
+                                            ? 'border-2 border-zinc-500 bg-[#0a0d10]'
+                                            : 'bg-teal-300 ring-4 ring-teal-300/10',
+                                    ]}
+                                />
+                                <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                                    <h4
+                                        class:list={[
+                                            'font-semibold',
+                                            stage.end ? 'text-zinc-100' : 'text-teal-300',
+                                        ]}
+                                    >
+                                        {stage.focus}
+                                    </h4>
+                                    <span class="meta">{formatPeriod(stage.start, stage.end)}</span>
+                                </div>
+                                <p class="mt-1.5 leading-relaxed text-zinc-300">
+                                    {stage.description}
+                                </p>
+                            </li>
+                        ))}
+                    </ol>
+                ) : (
+                    <ul class="space-y-2 text-zinc-300 leading-relaxed list-disc pl-4 marker:text-teal-400">
+                        {item.bullets.map((b) => (
+                            <li class="pl-1">{b}</li>
+                        ))}
+                    </ul>
+                )}
             </article>
         ))
     }

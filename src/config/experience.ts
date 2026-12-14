@@ -48,7 +48,7 @@ export function formatDuration(start: Date, end = new Date()): string {
 
 export type WorkMode = 'remote' | 'hybrid' | 'on-site'
 
-export interface WorkItem {
+interface Position {
     role: string
     company: string
     url: string
@@ -56,8 +56,17 @@ export interface WorkItem {
     mode: WorkMode
     start: Date
     end?: Date
-    bullets: string[]
 }
+
+interface WorkStage {
+    focus: string
+    start: Date
+    end?: Date
+    description: string
+}
+
+export type WorkItem = Position &
+    ({ stages: WorkStage[]; bullets?: never } | { stages?: never; bullets: string[] })
 
 export interface EducationItem {
     period: string
@@ -74,9 +83,20 @@ export const work: WorkItem[] = [
         location: 'Madrid, Spain',
         mode: 'remote',
         start: new Date(2024, 5, 1),
-        bullets: [
-            'Lead projects ranging from focused refactors to multi-month initiatives. Define scope, coordinate work across teams and guide technical decisions through delivery.',
-            'Build assessment software for patients, client portals and internal tools across 20+ repositories. Modernize Angular interfaces with reusable standalone components and move services to TypeScript.',
+        stages: [
+            {
+                focus: 'Technical leadership',
+                start: new Date(2026, 10, 1),
+                description:
+                    'I lead projects ranging from focused refactors to multi-month initiatives. I define scope, coordinate work across teams and guide technical decisions through delivery.',
+            },
+            {
+                focus: 'Full-stack development',
+                start: new Date(2024, 5, 1),
+                end: new Date(2026, 10, 1),
+                description:
+                    'I built patient assessments, client portals and internal tools across 20+ repositories. I helped move services to TypeScript and rebuilt Angular interfaces with reusable components.',
+            },
         ],
     },
     {
