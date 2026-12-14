@@ -75,7 +75,7 @@ export const work: WorkItem[] = [
         mode: 'remote',
         start: new Date(2024, 5, 1),
         bullets: [
-            'Lead three projects, defining scope, coordinating work across teams and guiding technical decisions through delivery.',
+            'Lead projects ranging from focused refactors to multi-month initiatives. Define scope, coordinate work across teams and guide technical decisions through delivery.',
             'Build assessment software for patients, client portals and internal tools across 20+ repositories. Modernize Angular interfaces with reusable standalone components and move services to TypeScript.',
         ],
     },
