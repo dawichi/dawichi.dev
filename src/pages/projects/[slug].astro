@@ -118,5 +118,16 @@ const { Content } = await render(project)
         <ul class="flex flex-wrap gap-1.5 mt-12" aria-label="Technologies">
             {data.tags.map((tag) => <li class="tag">{tag}</li>)}
         </ul>
+        <nav
+            class="mt-12 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-4 text-sm text-teal-300"
+            aria-label="More about David"
+        >
+            <a class="text-link" href="/#approach"
+                ><Icon name="chevron-left" size={16} />Engineering decisions</a
+            >
+            <a class="text-link" href="/#contact"
+                >Get in touch<Icon name="arrow-up-right" size={16} /></a
+            >
+        </nav>
     </article>
 </Layout>

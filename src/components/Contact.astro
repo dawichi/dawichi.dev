@@ -1,48 +1,52 @@
 ---
-import Icon, { type IconName } from './Icon.astro'
-import Section from './ui/Section.astro'
-import Button from './ui/Button.astro'
 import { links, site } from '../config/site'
-
-const channels: { label: string; href: string; icon: IconName }[] = [
-    { label: 'GitHub', href: links.github, icon: 'github' },
-    { label: 'LinkedIn', href: links.linkedin, icon: 'linkedin' },
-    { label: 'Blog', href: links.blog, icon: 'edit' },
-]
+import Icon from './Icon.astro'
 ---
 
-<Section
-    id="contact"
-    label="Contact"
-    title="Let's work together"
-    intro="Have an interesting project or role in mind? My inbox is always open."
-    center
->
-    <div class="flex flex-col items-center">
-        <Button href={`mailto:${site.email}`} size="lg" class="mb-14">
-            <Icon name="mail" size={20} />
-            Send me an email
-        </Button>
-
-        <ul class="flex items-center justify-center gap-8">
-            {
-                channels.map((channel) => (
-                    <li>
-                        <a
-                            href={channel.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="flex flex-col items-center gap-2.5 text-zinc-400 hover:text-zinc-200 transition-colors group"
-                        >
-                            <span class="w-12 h-12 flex items-center justify-center rounded-xl bg-zinc-900 border border-zinc-800 group-hover:border-zinc-600 transition-colors">
-                                <Icon name={channel.icon} size={20} />
-                            </span>
-                            <span class="text-sm font-medium">{channel.label}</span>
-                            <span class="sr-only">(opens in a new tab)</span>
-                        </a>
-                    </li>
-                ))
-            }
-        </ul>
+<section id="contact" class="chapter wrap-site">
+    <h2 class="heading-1">Let’s work together<span class="text-teal-300">.</span></h2>
+    <p class="text-zinc-300 mt-4 max-w-xl leading-relaxed">
+        I’m especially interested in teams where engineers help shape the product, from early design
+        decisions to delivery.
+    </p>
+    <div class="flex flex-wrap gap-5 mt-7 items-center">
+        <a
+            id="email"
+            class="text-link text-teal-300 text-xl font-medium"
+            href={`mailto:${site.email}`}>{site.email}</a
+        >
+        <button
+            id="copy-email"
+            hidden
+            type="button"
+            class="cursor-pointer text-sm text-zinc-300 hover:text-teal-300"
+            ><span class="flex items-center gap-2"
+                ><Icon name="copy" size={16} /><span aria-live="polite">Copy email</span></span
+            ></button
+        >
     </div>
-</Section>
+    <div class="flex gap-6 text-zinc-400 text-sm mt-7">
+        <a class="text-link" href={links.linkedin}
+            >LinkedIn <Icon name="arrow-up-right" size={15} /></a
+        >
+        <a class="text-link" href={links.github}>GitHub <Icon name="arrow-up-right" size={15} /></a>
+        <a class="text-link" href={links.blog}>Blog <Icon name="arrow-up-right" size={15} /></a>
+    </div>
+</section>
+<script>
+    const button = document.querySelector<HTMLButtonElement>('#copy-email')!
+    const label = button.querySelector('[aria-live]')!
+    const email = document.querySelector('#email')!.textContent!.trim()
+    if (navigator.clipboard) button.hidden = false
+    let reset: number
+    button.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(email)
+            label.textContent = 'Copied!'
+        } catch {
+            label.textContent = 'Select the address to copy it'
+        }
+        window.clearTimeout(reset)
+        reset = window.setTimeout(() => (label.textContent = 'Copy email'), 2500)
+    })
+</script>

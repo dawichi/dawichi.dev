@@ -1,12 +1,11 @@
 ---
 title: Quarry
-summary: A desktop database tool with a visual, composable query builder where every step shows its live result, like .filter().map() for SQL.
+summary: Build SQL queries visually and inspect the rows after each step. Quarry shows the generated SQL alongside the results for SQLite and MySQL.
 image: ../../assets/projects/quarry.png
-imageAlt: Quarry desktop app browsing an orders table from a sample SQLite database, with the schema tree on the left
+imageAlt: Quarry demo filtering orders by delivery status and sorting the eight matches by total
 tags: [Tauri, Rust, Angular, SQLite]
 period: 2026 – present
-status: in-development
-statusNote: Early development, not ready for everyday use yet
+status: released
 tier: side
 order: 2
 links:
@@ -32,7 +31,6 @@ generated SQL is always visible and copyable. Like chaining
   app's pipeline types from a shared package, so its interactive demo stays in
   sync with the real app.
 
-## Status
+## Try it
 
-Quarry is in early development and not ready for everyday use. SQLite is the
-first target. Support for more databases is in progress.
+[Try the interactive query builder](https://quarrydb.app) or download the desktop app for SQLite and MySQL.

@@ -8,7 +8,7 @@ interface Props {
 const { status } = Astro.props
 
 const badges: Partial<Record<ProjectStatus, { label: string; class: string }>> = {
-    beta: { label: 'Private beta', class: 'bg-teal-900/40 text-teal-300 border-teal-800/60' },
+    beta: { label: 'Beta', class: 'bg-teal-900/40 text-teal-300 border-teal-800/60' },
     'in-development': {
         label: 'In development',
         class: 'bg-amber-900/30 text-amber-300 border-amber-800/50',

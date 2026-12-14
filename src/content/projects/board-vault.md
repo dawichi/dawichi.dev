@@ -1,14 +1,13 @@
 ---
 title: Board Vault
-summary: A board game companion for groups that meet regularly. Shared shelves, explainable game recommendations, game nights with RSVPs, and a history of what the group played.
+summary: Find a game that fits tonight’s group, see why it works and decide who brings the box. Board Vault combines private collections, RSVPs and play history.
 image: ../../assets/projects/board-vault.png
-imageAlt: Board Vault landing page, headed "Every game you own, on one tidy shelf", above a row of board game box covers
+imageAlt: Sample Board Vault game night with votes, attendance and past results
 tags: [Angular, NestJS, TypeScript, Turso, Clerk]
 period: 2024 – present
-status: beta
-statusNote: Invite-only beta, opening registration soon
+status: released
 tier: flagship
-order: 1
+order: 2
 links:
     - { label: Repository, url: 'https://github.com/kois-studio/board-vault', kind: repo }
     - { label: Website, url: 'https://board-vault.com', kind: site }
@@ -85,7 +84,6 @@ and record plays, while invitations and cancelling stay with the organizer.
 - Local development runs against a SQLite database with synthetic data, so
   working on the app never needs production access.
 
-## Status
+## Try it
 
-Board Vault is in an invite-only beta. The core loop works end to end, and the
-next step is opening registration to everyone.
+[Explore a sample game night](https://board-vault.com/#how-it-works) or create a free account to organize your own group.

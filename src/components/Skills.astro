@@ -1,28 +1,24 @@
 ---
-import Icon from './Icon.astro'
-import Section from './ui/Section.astro'
 import { skills } from '../config/skills'
+import Icon from './Icon.astro'
 ---
 
-<Section id="skills" label="Skills" title="What I build and how I work">
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+<div id="skills" class="mt-14 scroll-mt-24">
+    <h3 class="text-2xl tracking-tight text-zinc-100 mb-5 font-semibold">Technical expertise</h3>
+    <dl>
         {
-            skills.map((cat) => (
-                <div class="card hover:border-zinc-700 p-6 flex flex-col gap-3 transition-colors duration-200">
-                    <div class="flex items-center gap-3">
-                        <Icon name={cat.icon} class="text-teal-400 shrink-0" />
-                        <h3 class="text-zinc-100 font-semibold">{cat.label}</h3>
-                    </div>
-                    <p class="text-zinc-400 text-sm leading-relaxed grow">{cat.description}</p>
-                    <div class="flex flex-wrap gap-2">
-                        {cat.tags.map((tag) => (
-                            <span class="text-xs px-2.5 py-1 rounded-md font-medium bg-zinc-800 text-zinc-400">
-                                {tag}
-                            </span>
-                        ))}
-                    </div>
+            skills.map((skill) => (
+                <div class="grid sm:grid-cols-[30%_1fr_auto] gap-2 py-4 border-t border-white/10">
+                    <dt class="text-zinc-200 font-medium">{skill.label}</dt>
+                    <dd class="text-zinc-400">{skill.tools}</dd>
+                    <dd>
+                        <a class="text-link text-teal-300 text-sm" href={skill.href}>
+                            {skill.example}
+                            <Icon name="arrow-up-right" size={15} />
+                        </a>
+                    </dd>
                 </div>
             ))
         }
-    </div>
-</Section>
+    </dl>
+</div>

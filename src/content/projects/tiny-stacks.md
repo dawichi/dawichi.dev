@@ -1,8 +1,8 @@
 ---
 title: tiny-stacks
-summary: A browser puzzle game about backend architecture. Wire up services, databases, caches and queues, then watch animated requests show how the system holds up under normal traffic, a spike, or an outage.
+summary: Can your architecture survive a traffic spike? Wire up a backend, send requests through it and watch what happens when a service fails.
 image: ../../assets/projects/tiny-stacks.png
-imageAlt: tiny-stacks home screen
+imageAlt: The sandbox routes requests through a gateway and REST service to a cache and database
 tags: [Angular, TypeScript, System design]
 period: '2026'
 status: released

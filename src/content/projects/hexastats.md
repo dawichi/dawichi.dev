@@ -7,8 +7,8 @@ tags: [NestJS, SvelteKit, TypeScript, Redis]
 period: 2021 – 2024
 status: archived
 statusNote: Retired after Riot API changes
-tier: flagship
-order: 2
+tier: side
+order: 5
 links:
     - { label: Repository, url: 'https://github.com/dawichi/hexastats', kind: repo }
 caseStudy: true

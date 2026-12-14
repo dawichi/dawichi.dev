@@ -8,24 +8,24 @@ interface NavItem {
 }
 
 const items: NavItem[] = [
-    { label: 'About', href: '/#about' },
-    { label: 'Experience', href: '/#experience' },
-    { label: 'Skills', href: '/#skills' },
     { label: 'Projects', href: '/#projects' },
+    { label: 'Experience', href: '/#experience' },
+    { label: 'Approach', href: '/#approach' },
+    { label: 'About', href: '/#about' },
     { label: 'Blog', href: links.blog, external: true },
 ]
-const contact: NavItem = { label: 'Contact', href: '/#contact' }
+const contact: NavItem = { label: 'Get in touch', href: '/#contact' }
 ---
 
 <header
-    class="fixed top-0 left-0 right-0 z-50 bg-[#09090b]/80 backdrop-blur-xl border-b border-zinc-900"
+    class="fixed top-0 left-0 right-0 z-50 bg-[#0a0d10]/90 backdrop-blur-xl border-b border-zinc-900"
 >
-    <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+    <div class="wrap-site h-18 flex items-center justify-between">
         <a
             href="/"
-            class="font-mono font-semibold text-zinc-100 tracking-tight hover:text-teal-400 transition-colors duration-200"
+            class="inline-flex gap-2.5 items-center text-xl font-bold text-zinc-100 tracking-tight hover:text-teal-400 transition-colors duration-200"
         >
-            dawichi
+            <img src="/mark.svg" width="31" height="31" alt="" />dawichi
         </a>
 
         <nav aria-label="Main" class="hidden md:block">
@@ -35,7 +35,7 @@ const contact: NavItem = { label: 'Contact', href: '/#contact' }
                         <li>
                             <a
                                 href={item.href}
-                                class="text-sm text-zinc-400 hover:text-zinc-100 transition-colors duration-200"
+                                class="text-sm text-zinc-300 hover:text-zinc-100 transition-colors duration-200"
                                 target={item.external ? '_blank' : undefined}
                                 rel={item.external ? 'noopener noreferrer' : undefined}
                             >
@@ -48,7 +48,7 @@ const contact: NavItem = { label: 'Contact', href: '/#contact' }
                 <li>
                     <a
                         href={contact.href}
-                        class="text-sm px-4 py-1.5 bg-teal-700 hover:bg-teal-600 text-white rounded-lg font-medium transition-colors duration-200"
+                        class="text-sm px-4 py-2 border border-zinc-700 hover:border-teal-300 text-zinc-100 rounded-lg font-medium transition-colors duration-200"
                     >
                         {contact.label}
                     </a>
@@ -59,7 +59,7 @@ const contact: NavItem = { label: 'Contact', href: '/#contact' }
         <button
             id="menu-btn"
             type="button"
-            class="md:hidden flex flex-col gap-1.5 p-2 text-zinc-400 hover:text-zinc-100 transition-colors"
+            class="md:hidden flex flex-col gap-1.5 p-2 text-zinc-300 hover:text-zinc-100 transition-colors"
             aria-label="Menu"
             aria-expanded="false"
             aria-controls="mobile-menu"
@@ -73,7 +73,7 @@ const contact: NavItem = { label: 'Contact', href: '/#contact' }
     <nav
         id="mobile-menu"
         aria-label="Main"
-        class="hidden md:hidden border-t border-zinc-900 bg-[#09090b]"
+        class="hidden md:hidden border-t border-zinc-900 bg-[#0a0d10]"
     >
         <ul class="max-w-5xl mx-auto px-6 py-4 flex flex-col gap-1">
             {
@@ -81,7 +81,7 @@ const contact: NavItem = { label: 'Contact', href: '/#contact' }
                     <li>
                         <a
                             href={item.href}
-                            class="mobile-link block text-sm text-zinc-400 hover:text-zinc-100 py-2.5 transition-colors duration-200"
+                            class="mobile-link block text-sm text-zinc-300 hover:text-zinc-100 py-2.5 transition-colors duration-200"
                             target={item.external ? '_blank' : undefined}
                             rel={item.external ? 'noopener noreferrer' : undefined}
                         >

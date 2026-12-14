@@ -13,8 +13,8 @@ export const tierLabels: Record<ProjectTier, string> = {
 }
 
 export const tierDescriptions: Record<ProjectTier, string> = {
-    flagship: 'My largest and longest-running projects, each with a case study.',
-    side: 'Smaller products built over weeks or months, some still in development.',
+    flagship: 'A closer look at two products and the decisions behind them.',
+    side: 'Games, developer tools and a retired stats platform.',
     experiment: 'Quick games and tools, built to try out an idea or a technology.',
 }
 

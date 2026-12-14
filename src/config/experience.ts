@@ -75,8 +75,8 @@ export const work: WorkItem[] = [
         mode: 'remote',
         start: new Date(2024, 5, 1),
         bullets: [
-            'Working across a microservice architecture (20+ repositories), from backend services to Angular applications covering internal tooling, client portals, and patient-facing assessment',
-            'Driving codebase modernization to TypeScript and composable Angular standalone components, improving both code health and UI/UX consistency across the product',
+            'Lead three projects, defining scope, coordinating work across teams and guiding technical decisions through delivery.',
+            'Build assessment software for patients, client portals and internal tools across 20+ repositories. Modernize Angular interfaces with reusable standalone components and move services to TypeScript.',
         ],
     },
     {
@@ -88,8 +88,8 @@ export const work: WorkItem[] = [
         start: new Date(2021, 10, 1),
         end: new Date(2024, 5, 1),
         bullets: [
-            'Progressive refactor of a legacy Express.js monolith, introducing modern TypeScript practices and Jest end-to-end tests for the booking flows',
-            'Worked on live flight booking integrations at a B2B travel platform, handling fare reservations, seat selection, and more',
+            'Integrated live flight reservations and seat selection into a business travel platform.',
+            'Refactored a legacy Express application incrementally, introducing TypeScript and Jest end-to-end tests for booking flows.',
         ],
     },
     {
@@ -101,8 +101,8 @@ export const work: WorkItem[] = [
         start: new Date(2020, 11, 1),
         end: new Date(2021, 10, 1),
         bullets: [
-            'Delivered ~30 e-commerce stores (PrestaShop / WooCommerce) and 4 React Native apps for iOS and Android',
-            'Built B2B tools with Next.js + NestJS: inventory dashboards, CRM systems, and client sites with custom WordPress plugins, including interactive maps',
+            'Delivered about 30 online stores with PrestaShop and WooCommerce, plus four React Native apps for iOS and Android.',
+            'Built inventory dashboards and CRM tools with Next.js and NestJS, and developed custom WordPress plugins for interactive maps.',
         ],
     },
     {
@@ -114,8 +114,8 @@ export const work: WorkItem[] = [
         start: new Date(2020, 8, 1),
         end: new Date(2020, 11, 1),
         bullets: [
-            'Configured Zabbix to monitor company infrastructure (servers, DBs, routers) displayed live on an office TV',
-            "Built a client WordPress e-commerce store and prototyped Nubodata's new public site in React",
+            'Set up a live Zabbix dashboard to monitor servers, databases and routers.',
+            "Built a client WordPress e-commerce store and prototyped Nubodata's new public site in React.",
         ],
     },
 ]

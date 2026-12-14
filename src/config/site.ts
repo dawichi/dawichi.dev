@@ -1,6 +1,7 @@
 export const site = {
     name: 'David M. Fajardo',
     handle: 'dawichi',
+    cv: '/David-M-Fajardo-CV.pdf',
     role: 'Software Engineer',
     location: 'Galicia, Spain',
     url: 'https://dawichi.dev',

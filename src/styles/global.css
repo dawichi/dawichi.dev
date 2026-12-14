@@ -3,11 +3,11 @@
 /* Typography scale and shared surfaces. Prefer these over repeating utility lists. */
 
 @utility section-label {
-    @apply text-teal-400 text-sm font-medium uppercase tracking-widest;
+    @apply text-teal-300 font-mono text-xs font-medium uppercase tracking-[.15em];
 }
 
 @utility heading-1 {
-    @apply text-3xl sm:text-4xl font-bold text-zinc-100;
+    @apply text-3xl sm:text-[2.4rem] tracking-[-.045em] font-semibold text-zinc-100;
 }
 
 @utility heading-2 {
@@ -92,4 +92,28 @@ html {
     & code {
         @apply font-mono text-sm text-zinc-200 bg-zinc-800/70 px-1 py-0.5 rounded;
     }
+}
+
+@utility wrap-site {
+    width: min(1120px, 90%);
+    margin-inline: auto;
+}
+@utility text-link {
+    @apply inline-flex items-center gap-2 transition-colors hover:text-teal-300;
+}
+@utility action {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold border border-zinc-700 text-zinc-100 hover:border-zinc-400 transition-colors;
+    &.primary {
+        @apply text-[#061710] bg-teal-300 hover:bg-teal-200 border-transparent;
+    }
+}
+@utility chapter {
+    @apply py-14 md:py-18 border-t border-white/10 scroll-mt-18;
+}
+@theme {
+    --color-teal-300: #65e9c5;
+    --color-teal-400: #4cdbbb;
+}
+.prose-content h2 {
+    scroll-margin-top: 6rem;
 }
