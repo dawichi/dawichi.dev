@@ -1,0 +1,18 @@
+---
+interface Props {
+    text: string
+}
+
+const { text } = Astro.props
+---
+
+{
+    text.split(/(\*\*.+?\*\*|\[[^\]]+\]\(\/projects\/[\w-]+\/\))/).map((part, index) => {
+        if (index % 2 === 0) return part
+        if (part.startsWith('**')) {
+            return <strong class="font-semibold text-zinc-100">{part.slice(2, -2)}</strong>
+        }
+        const [label, href] = part.slice(1, -1).split('](')
+        return <a class="text-link text-teal-300" href={href}>{label}</a>
+    })
+}

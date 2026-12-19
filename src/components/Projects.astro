@@ -2,10 +2,19 @@
 import { Image } from 'astro:assets'
 import { getProjects, projectUrl } from '../lib/projects'
 import Icon from './Icon.astro'
+import views from '../assets/projects/lares-views.png'
+
 const projects = await getProjects()
-const selected = projects.filter(
-    (p) => p.data.tier === 'flagship' || ['tiny-stacks', 'quarry'].includes(p.id)
-)
+const selected = [
+    { id: 'lares', preview: views },
+    { id: 'board-vault' },
+    { id: 'quarry' },
+    { id: 'tiny-stacks' },
+].map(({ id, preview }) => {
+    const project = projects.find((p) => p.id === id)
+    if (!project) throw new Error(`Missing selected project ${id}`)
+    return { project, image: preview ?? project.data.image }
+})
 ---
 
 <section id="projects" class="chapter wrap-site">
@@ -17,8 +26,8 @@ const selected = projects.filter(
     </div>
     <div class="grid md:grid-cols-2 gap-x-7 gap-y-12">
         {
-            selected.map((project) => {
-                const { image, imageAlt, title, summary, links, tags, status } = project.data
+            selected.map(({ project, image }) => {
+                const { title, summary, links, tags, status } = project.data
                 const site = links.find((l) => l.kind === 'site')
                 const repo = links.find((l) => l.kind === 'repo')
                 const study = projectUrl(project)
@@ -34,7 +43,7 @@ const selected = projects.filter(
                             {image && (
                                 <Image
                                     src={image}
-                                    alt={imageAlt ?? ''}
+                                    alt=""
                                     widths={[480, 800, 1200]}
                                     sizes="(max-width: 768px) 90vw, 550px"
                                 />
@@ -86,13 +95,15 @@ const selected = projects.filter(
         overflow: hidden;
         aspect-ratio: 1.75;
         border-radius: 1rem;
-        padding-top: 7%;
+        padding-top: 6%;
         position: relative;
     }
     .showcase img {
         width: 85%;
-        height: auto;
-        border-radius: 9px;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 9px 9px 0 0;
         box-shadow: 0 12px 40px #13112745;
     }
     .lares {
@@ -101,31 +112,18 @@ const selected = projects.filter(
     .board-vault {
         background: linear-gradient(125deg, #d6b7f4, #f3d9ee 60%, #ffb7a3);
     }
-    .board-vault img {
-        width: 68%;
-        clip-path: inset(4.5% 4.1% 3.2% 5.2% round 11px);
-        margin-top: -2.5%;
-    }
     .tiny-stacks {
         background: linear-gradient(125deg, #8ddccc, #ccf9e8);
     }
     .quarry {
         background: linear-gradient(125deg, #8493b2, #c7cfe3);
     }
-    .tiny-stacks,
-    .quarry {
-        aspect-ratio: 2.12;
-        padding-top: 5%;
-    }
-    .tiny-stacks img {
-        margin-top: -4%;
-    }
     @media (prefers-reduced-motion: no-preference) {
         img {
             transition: transform 0.35s ease;
         }
         .showcase:hover img {
-            transform: translateY(-2%) scale(1.025);
+            transform: scale(1.025);
         }
     }
 </style>

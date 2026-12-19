@@ -1,6 +1,7 @@
 ---
 import { education, work, formatDuration, formatPeriod, monthKey } from '../config/experience'
 import { site } from '../config/site'
+import ExperienceText from './ExperienceText.astro'
 import Icon from './Icon.astro'
 ---
 
@@ -54,16 +55,20 @@ import Icon from './Icon.astro'
                                     </h4>
                                     <span class="meta">{formatPeriod(stage.start, stage.end)}</span>
                                 </div>
-                                <p class="mt-1.5 leading-relaxed text-zinc-300">
-                                    {stage.description}
-                                </p>
+                                {stage.paragraphs.map((paragraph) => (
+                                    <p class="mt-1.5 [&+p]:mt-3 leading-relaxed text-zinc-300">
+                                        <ExperienceText text={paragraph} />
+                                    </p>
+                                ))}
                             </li>
                         ))}
                     </ol>
                 ) : (
                     <ul class="space-y-2 text-zinc-300 leading-relaxed list-disc pl-4 marker:text-teal-400">
                         {item.bullets.map((b) => (
-                            <li class="pl-1">{b}</li>
+                            <li class="pl-1">
+                                <ExperienceText text={b} />
+                            </li>
                         ))}
                     </ul>
                 )}

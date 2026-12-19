@@ -5,7 +5,7 @@ export const site = {
     role: 'Software Engineer',
     location: 'Galicia, Spain',
     url: 'https://dawichi.dev',
-    email: 'davidmf99@gmail.com',
+    email: 'david@dawichi.dev',
 }
 
 export const links = {

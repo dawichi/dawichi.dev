@@ -1,0 +1,109 @@
+<figure id="beyond">
+    <div class="relative aspect-[800/490]" role="group" aria-label="Countries I’ve visited in Europe">
+        <img
+            src="/map.svg"
+            alt="Spain, Portugal, France, Italy, Slovenia, Austria, Hungary, Czech Republic, Germany, the Netherlands, Denmark, Sweden and Albania"
+            width="800"
+            height="490"
+            loading="lazy"
+            class="w-full h-auto"
+        />
+        <span
+            hidden
+            aria-hidden="true"
+            class="pointer-events-none absolute -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg border border-teal-300/30 bg-zinc-950/95 px-3 py-1.5 text-sm font-medium text-teal-100 shadow-lg"
+        ></span>
+    </div>
+    <figcaption class="meta text-center mt-4">Places I’ve visited in Europe</figcaption>
+</figure>
+
+<style>
+    #beyond :global([data-country]) {
+        cursor: help;
+        transition: fill 150ms ease;
+    }
+
+    #beyond :global([data-country].active) {
+        fill: var(--color-teal-200);
+        stroke: var(--color-teal-50);
+        stroke-width: 1.5;
+        outline: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #beyond :global([data-country]) {
+            transition: none;
+        }
+    }
+</style>
+
+<script>
+    const map = document.querySelector<HTMLElement>('#beyond > div')!
+    const image = map.querySelector('img')!
+    const label = map.querySelector('span')!
+
+    async function enableMap() {
+        // Reuse the lazy-loaded SVG from the browser cache. Keep the static image on failure.
+        const response = await fetch(image.src)
+        if (!response.ok) return
+        const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').querySelector('svg')
+        if (!svg) return
+        const countries = [...svg.querySelectorAll<SVGPathElement>('[data-country]')]
+        if (!countries.length) return
+        svg.removeAttribute('aria-hidden')
+        svg.setAttribute('class', 'w-full h-auto')
+        image.replaceWith(svg)
+
+        let active: SVGPathElement | undefined
+        function show(country?: SVGPathElement) {
+            active?.classList.remove('active')
+            active = country
+            label.hidden = !country
+            if (!country) return
+            country.classList.add('active')
+            const [x = 0, y = 0] = country.dataset.center!.split(',').map(Number)
+            label.textContent = country.dataset.country!
+            label.style.left = `${(x / 800) * 100}%`
+            label.style.top = `calc(${(y / 490) * 100}% - 18px)`
+        }
+
+        countries.sort((a, b) => a.dataset.country!.localeCompare(b.dataset.country!))
+        map.setAttribute('aria-description', 'Use the arrow keys to explore countries.')
+        for (const [index, country] of countries.entries()) {
+            country.tabIndex = index === 0 ? 0 : -1
+            country.addEventListener('keydown', (event) => {
+                const keys = ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown']
+                if (!keys.includes(event.key)) return
+                event.preventDefault()
+                const step = keys.indexOf(event.key) < 2 ? -1 : 1
+                countries[(index + step + countries.length) % countries.length]?.focus()
+            })
+            country.setAttribute('role', 'img')
+            country.setAttribute('aria-label', country.dataset.country!)
+            country.addEventListener('pointerenter', (event) => {
+                if (event.pointerType !== 'touch') show(country)
+            })
+            country.addEventListener('pointerleave', (event) => {
+                if (event.pointerType !== 'touch' && active === country) show()
+            })
+            country.addEventListener('focus', () => {
+                for (const path of countries) path.tabIndex = path === country ? 0 : -1
+                show(country)
+            })
+            country.addEventListener('blur', () => {
+                if (active === country) show()
+            })
+            country.addEventListener('click', () => show(country))
+        }
+        document.addEventListener('pointerdown', (event) => {
+            if (active && event.target !== active) show()
+        })
+        document.addEventListener('keydown', (event) => {
+            if (active && event.key === 'Escape') show()
+        })
+    }
+
+    const start = () => enableMap().catch(() => {})
+    if (image.complete) start()
+    else image.addEventListener('load', start, { once: true })
+</script>

@@ -2,7 +2,7 @@
 title: Board Vault
 summary: Find a game that fits tonight’s group, see why it works and decide who brings the box. Board Vault combines private collections, RSVPs and play history.
 image: ../../assets/projects/board-vault.png
-imageAlt: Sample Board Vault game night with votes, attendance and past results
+imageAlt: Board Vault Home showing a fictional group’s next game night, shortlisted games and recent sessions
 tags: [Angular, NestJS, TypeScript, Turso, Clerk]
 period: 2024 – present
 status: released
@@ -12,78 +12,45 @@ links:
     - { label: Repository, url: 'https://github.com/kois-studio/board-vault', kind: repo }
     - { label: Website, url: 'https://board-vault.com', kind: site }
 caseStudy: true
+role: Design & engineering
+caseStudyIntro: Five people are coming over. We have an hour, and the only person who owns our favorite game just cancelled. What can we play? I designed Board Vault’s recommendations around that question.
 ---
 
-## The problem
+## Which games can we actually play?
 
-A group that plays board games every week owns dozens of games between them,
-spread across everyone's shelves. Every game night starts with the same
-questions: who is coming, what can we play with that many people, who has to
-bring it, and didn't we play that one last time?
+Board Vault combines the shelves of the people coming to game night. I built
+the tools for planning a night and expanding the catalogue behind it.
 
-Board Vault answers those questions for the group, not for one person. Each
-person keeps a private shelf, and the group sees the shared picture: who owns
-what, how people rated it, and what was played.
+I separated **what’s playable** from **what’s a good fit**. A game needs to
+seat everyone, and someone coming has to own it. The group can then favor a
+familiar game or try something they’ve never played together.
 
-## What it does
+Each suggestion explains why it made the list. The same inputs produce the
+same ranking, so I can reproduce a surprising result in a test.
+[Read the scoring rules](https://github.com/kois-studio/board-vault/blob/main/docs/adr/0002-deterministic-explainable-recommendations.md)
 
-- **Personal shelves.** Add a game from the catalogue, filter by player count,
-  rate what you played, and keep a wishlist.
-- **Groups.** Members see the group's combined collection and who owns each
-  game.
-- **Recommendations.** For the people actually coming, suggest games that fit
-  the player count and the time available, and say why each one was picked.
-- **Game nights.** Plan a date, collect RSVPs, build a shortlist, vote, then
-  record what was played and who won.
+## Does everyone need an account?
 
-## Key decisions
+Getting ten friends together is hard enough without asking all of them to
+create an account.
 
-Every durable choice is written down as an
-[architecture decision record](https://github.com/kois-studio/board-vault/tree/main/docs/adr)
-in the repository. A few that shaped the product:
+I separated **player profiles from user accounts**. One person can set up
+the whole group, add the games each friend owns and record who played.
+Even friends who never sign up count when Board Vault suggests what to play.
 
-**The group is the product, not the shelf.** Collection tracking is a solved
-problem. The interesting part is the group decision: what can *these* people
-play *tonight*. Recommendation and session features are designed around the
-group and the selected attendees, and personal collections are inputs to that.
+When a friend joins, they can choose **“This is me”** and review the games
+and preferences the group recorded for them. They decide which games to
+copy to their own shelf. Their past game nights stay with them.
+[See how claiming a profile works](https://github.com/kois-studio/board-vault/blob/main/docs/adr/0027-this-is-me-and-undoing-a-takeover.md)
 
-**Recommendations are deterministic and explainable.** No machine learning for
-the first release. Hard filters (player count, whether someone attending owns
-the game) followed by a transparent score built from ratings, duration fit and
-play history. Every suggestion carries the reasons it was chosen, the results
-are reproducible in unit tests, and there was no need for training data the
-product doesn't have yet.
+## Can people find the games they own?
 
-**Own the game catalogue.** Game data lives in Board Vault's own tables. Games
-arrive through user proposals and admin approval. An external catalogue such as
-BoardGameGeek could only ever be an admin-side import, never something the app
-calls at request time. Game artwork follows the same rule: Board Vault stores
-its own copy and never hotlinks images from other sites. The app keeps working
-if an outside service changes or disappears, which is exactly what ended
-[Hexastats](/projects/hexastats).
+When registration opened, the catalogue mostly reflected what one group
+played. I built a check against 342 popular games, including the local titles
+people search for. The catalogue had 167 of them.
 
-**One way to sign in.** Authentication moved to Clerk with a migration window
-for the old password accounts. Once every active account was linked, the
-legacy path was removed entirely, with its password storage, reset tokens and
-email dependency. One session model to secure and test instead of two.
+I built a tool to import titles in batches and added missing games by hand.
+Coverage on that list rose **from 49% to 98%**, or 336 of 342 games.
+[See how I measured it](https://github.com/kois-studio/board-vault/commit/0de4b81dec3236674daefadb21fdb9f0b7fcf393)
 
-**The night belongs to the people at the table.** Only the organizer could
-change a game night, so if they were late, nobody could record what was
-played. Now anyone invited who hasn't declined can start and finish the night
-and record plays, while invitations and cancelling stay with the organizer.
-
-## Engineering
-
-- Angular frontend, NestJS API, libSQL (SQLite locally, Turso in production),
-  optional Upstash Redis for caching and rate limits, Clerk for identity,
-  deployed on Vercel.
-- The API is the security boundary: it authenticates, authorizes and validates
-  every request. The frontend validates every API response against a schema.
-- CI runs tests and Playwright visual-regression checks against committed
-  baselines. A scheduled workflow monitors uptime.
-- Local development runs against a SQLite database with synthetic data, so
-  working on the app never needs production access.
-
-## Try it
-
-[Explore a sample game night](https://board-vault.com/#how-it-works) or create a free account to organize your own group.
+[Try a sample game night](https://board-vault.com/#how-it-works)

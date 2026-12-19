@@ -47,6 +47,12 @@ html {
     scrollbar-color: theme(colors.zinc.700) transparent;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
 ::-webkit-scrollbar {
     width: 6px;
 }

@@ -43,14 +43,19 @@ const graticulePath = pathGen(geoGraticule()())
 const countryPaths = countries.features
     .map((country) => ({
         d: pathGen(country),
-        fill: visited.has(Number(country.id)) ? '#14b8a6' : '#3f3f46',
+        visited: visited.has(Number(country.id)),
+        name: country.id === '203' ? 'Czech Republic' : country.properties.name,
+        center: pathGen.centroid(country).map(Math.round),
     }))
     .filter((country) => country.d !== null)
 
 const paths = [
     `<path d="${graticulePath ?? ''}" fill="none" stroke="#52525b70" stroke-width="0.5"/>`,
     ...countryPaths.map(
-        ({ d, fill }) => `<path d="${d}" fill="${fill}" stroke="#09090b" stroke-width="0.5"/>`,
+        ({ d, visited, name, center }) => {
+            const label = visited ? ` data-country="${name}" data-center="${center}"` : ''
+            return `<path d="${d}"${label} fill="${visited ? '#14b8a6' : '#3f3f46'}" stroke="#09090b" stroke-width="0.5"/>`
+        },
     ),
 ].join('')
 

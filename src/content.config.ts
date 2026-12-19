@@ -8,6 +8,7 @@ const projects = defineCollection({
             .object({
                 title: z.string(),
                 summary: z.string(),
+                caseStudyIntro: z.string().optional(),
                 image: image().optional(),
                 imageAlt: z.string().optional(),
                 tags: z.array(z.string()).min(1),

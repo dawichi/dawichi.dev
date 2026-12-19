@@ -46,7 +46,7 @@ export function formatDuration(start: Date, end = new Date()): string {
     return parts.filter(Boolean).join(' ')
 }
 
-export type WorkMode = 'remote' | 'hybrid' | 'on-site'
+export type WorkMode = 'remote' | 'hybrid, then remote' | 'hybrid' | 'on-site'
 
 interface Position {
     role: string
@@ -62,7 +62,7 @@ interface WorkStage {
     focus: string
     start: Date
     end?: Date
-    description: string
+    paragraphs: string[]
 }
 
 export type WorkItem = Position &
@@ -87,15 +87,19 @@ export const work: WorkItem[] = [
             {
                 focus: 'Technical leadership',
                 start: new Date(2026, 10, 1),
-                description:
-                    'I lead projects ranging from focused refactors to multi-month initiatives. I define scope, coordinate work across teams and guide technical decisions through delivery.',
+                paragraphs: [
+                    'I define scope, coordinate teams and guide technical decisions across multiple projects, from focused refactors to multi-month initiatives.',
+                    'I built the team’s first AI workflows to speed up code reviews, testing and repetitive daily tasks. I also shared [Lares](/projects/lares/), my personal project, so teammates could experiment with automating their own routines.',
+                ],
             },
             {
                 focus: 'Full-stack development',
                 start: new Date(2024, 5, 1),
                 end: new Date(2026, 10, 1),
-                description:
-                    'I built patient assessments, client portals and internal tools across 20+ repositories. I helped move services to TypeScript and rebuilt Angular interfaces with reusable components.',
+                paragraphs: [
+                    'I built an assessment engine supporting **24 question types**. I adapted paper-based psychological tests into interactive activities children could complete with a mouse or by touch.',
+                    'I led the migration of legacy Express.js services to Go and NestJS with strict TypeScript. I also led the development of a shared Angular library to standardize the UI across **6+ applications** for staff and customers.',
+                ],
             },
         ],
     },
@@ -104,12 +108,12 @@ export const work: WorkItem[] = [
         company: 'BizAway',
         url: 'https://bizaway.com',
         location: 'Vigo, Spain',
-        mode: 'remote',
+        mode: 'hybrid, then remote',
         start: new Date(2021, 10, 1),
         end: new Date(2024, 5, 1),
         bullets: [
-            'Integrated live flight reservations and seat selection into a business travel platform.',
-            'Refactored a legacy Express application incrementally, introducing TypeScript and Jest end-to-end tests for booking flows.',
+            'Contributed to the gradual refactoring of a legacy Express.js monolith, introducing TypeScript and Jest end-to-end tests for booking flows.',
+            'Worked on live flight booking integrations for a B2B travel platform, including fare reservations and seat selection. Investigated race conditions that could cause double bookings.',
         ],
     },
     {
@@ -121,12 +125,12 @@ export const work: WorkItem[] = [
         start: new Date(2020, 11, 1),
         end: new Date(2021, 10, 1),
         bullets: [
-            'Delivered about 30 online stores with PrestaShop and WooCommerce, plus four React Native apps for iOS and Android.',
-            'Built inventory dashboards and CRM tools with Next.js and NestJS, and developed custom WordPress plugins for interactive maps.',
+            'Delivered **about 30 online stores** and **4 React Native apps** for iOS and Android.',
+            'Built B2B inventory dashboards, CRM tools and interactive maps for clients.',
         ],
     },
     {
-        role: 'Sysadmin Internship',
+        role: 'System Administration Intern',
         company: 'Nubodata',
         url: 'https://nubodata.com',
         location: 'Pontevedra, Spain',
@@ -134,8 +138,8 @@ export const work: WorkItem[] = [
         start: new Date(2020, 8, 1),
         end: new Date(2020, 11, 1),
         bullets: [
-            'Set up a live Zabbix dashboard to monitor servers, databases and routers.',
-            "Built a client WordPress e-commerce store and prototyped Nubodata's new public site in React.",
+            'Set up real-time infrastructure monitoring with Zabbix.',
+            'Built a client’s online store with WordPress and prototyped Nubodata’s website in React.',
         ],
     },
 ]

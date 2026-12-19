@@ -3,15 +3,22 @@ import { Image } from 'astro:assets'
 import Icon from './Icon.astro'
 import { links, site } from '../config/site'
 import { yearsOfExperience } from '../config/experience'
-import views from '../assets/projects/lares-views.png'
-import shelf from '../assets/projects/board-vault-shelf.png'
-import pipeline from '../assets/projects/quarry.png'
+import { getProjects } from '../lib/projects'
+import lares from '../assets/projects/lares-landing.png'
+import boardVault from '../assets/projects/board-vault-landing.png'
+import quarry from '../assets/projects/quarry-landing.png'
 
+const projects = await getProjects()
 const stack = [
-    { id: 'quarry', title: 'Quarry', image: pipeline },
-    { id: 'lares', title: 'Lares', image: views },
-    { id: 'board-vault', title: 'Board Vault', image: shelf },
-]
+    { id: 'quarry', image: quarry },
+    { id: 'lares', image: lares },
+    { id: 'board-vault', image: boardVault },
+].map(({ id, image }) => {
+    const project = projects.find((p) => p.id === id)
+    const url = project?.data.links.find((link) => link.kind === 'site')?.url
+    if (!project || !url) throw new Error(`Missing website for featured project ${id}`)
+    return { id, image, title: project.data.title, url }
+})
 ---
 
 <section id="hero" class="relative overflow-hidden">
@@ -27,15 +34,15 @@ const stack = [
             <p
                 class="mt-3 text-teal-300 text-[clamp(1.2rem,2.1vw,1.8rem)] font-medium tracking-tight"
             >
-                Full-stack TypeScript engineer
+                {site.role}
             </p>
             <p class="mt-6 max-w-[31rem] text-zinc-300 text-[1.0625rem] leading-[1.7]">
                 I design interfaces, build backend services and lead multiple projects at <a
                     class="hover:text-teal-300 underline decoration-zinc-600 underline-offset-4"
                     href="#experience">Giunti Psy</a
-                >. In <span data-live-years="experience">{yearsOfExperience()}</span>+ years as an
-                engineer, I’ve worked on everything from flight bookings to psychological
-                assessments.
+                >. After <span data-live-years="experience">{yearsOfExperience()}</span>+ years in
+                software, I still obsess over the little details that make an app genuinely
+                satisfying to use.
             </p>
             <div class="mt-8 flex items-center gap-3">
                 <a class="action primary" href="#projects"
@@ -55,13 +62,13 @@ const stack = [
                 >
             </div>
         </div>
-        <div class="stack" aria-label="Featured case studies" role="group">
+        <div class="stack" aria-label="Featured product websites" role="group">
             {
                 stack.map((project) => (
                     <a
                         class={project.id}
-                        href={`/projects/${project.id}/`}
-                        aria-label={`Read the ${project.title} case study`}
+                        href={project.url}
+                        aria-label={`Visit the ${project.title} website`}
                     >
                         <Image
                             src={project.image}
@@ -125,8 +132,8 @@ const stack = [
     }
     .quarry {
         width: 78%;
-        left: 17%;
-        top: 3%;
+        left: 21%;
+        top: 0;
         transform: rotate(7deg);
     }
     .lares {
