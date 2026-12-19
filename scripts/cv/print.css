@@ -1,0 +1,139 @@
+@page {
+    size: A4;
+    margin: 0;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+body {
+    font:
+        10.35pt/1.29 SourceSerif,
+        serif;
+    color: #20242a;
+}
+main {
+    width: 210mm;
+    padding: 12mm 13mm 10mm;
+}
+header {
+    text-align: center;
+}
+h1 {
+    font-size: 25pt;
+    font-weight: 630;
+    line-height: 1.13;
+    letter-spacing: -0.03em;
+}
+.role {
+    font-size: 12pt;
+    margin: 3px 0;
+}
+.role small {
+    font-size: 10pt;
+}
+.role small:before {
+    content: '·';
+    margin: 0 6px;
+}
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 17px;
+    font:
+        9pt Inter,
+        sans-serif;
+}
+a {
+    color: #14524f;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: #70938e;
+}
+header p {
+    text-align: left;
+    margin-top: 10px;
+}
+h2 {
+    font-size: 10.2pt;
+    font-weight: 620;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+    margin: 14px 0 7px;
+    border-bottom: 1px solid #617573;
+    color: #183d3b;
+    padding-bottom: 2px;
+}
+h3,
+.degree,
+.context {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+h3 {
+    font-size: 11.5pt;
+    font-weight: 690;
+}
+time,
+.context,
+.project small {
+    font:
+        8.85pt/1.35 Inter,
+        sans-serif;
+    color: #414b54;
+}
+.context strong {
+    font-weight: 580;
+    color: #1b252e;
+}
+time {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+article + article {
+    margin-top: 8px;
+}
+ul {
+    padding-left: 17px;
+    margin-top: 3px;
+}
+li + li,
+.degree + .degree {
+    margin-top: 2px;
+}
+b {
+    font-weight: 650;
+}
+.project a {
+    font-size: 10.6pt;
+    font-weight: 680;
+}
+.project small {
+    margin: 0 5px 0 3px;
+}
+.project + .project {
+    margin-top: 5px;
+}
+section:nth-of-type(3) b {
+    display: inline-block;
+    width: 81px;
+}
+section:nth-of-type(3) p,
+.degree {
+    line-height: 1.36;
+    font-size: 9.75pt;
+}
+h4 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 6px;
+    font:
+        650 9.4pt/1.3 Inter,
+        sans-serif;
+    color: #183d3b;
+}
+h4 time {
+    font-size: 8.5pt;
+}

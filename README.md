@@ -68,3 +68,7 @@ The source lives in the private notes vault (`journal/career/cv/cv.typ`). After 
 ```sh
 ~/.local/bin/typst compile cv.typ ~/Documents/GitHub/dawichi.dev/public/David-M-Fajardo-CV.pdf --input public=true
 ```
+
+Run `bun run cv` to generate a one-page PDF and HTML preview in `.cv-preview/`. The generator uses installed Google Chrome by default. Set `CHROME` to a Chromium executable path to use a different installation.
+
+Edit the copy and print styles in `scripts/cv/`. After reviewing the preview, copy `.cv-preview/David-M-Fajardo-CV.pdf` to `public/` to update the downloadable CV. The site build uses the checked-in PDF.
